@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d14"><title>VehicleGPT • Night Drive</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1600px;background:#080d14;color:#eff7ff;font:15px/1.5 "Segoe UI",sans-serif;color-scheme:dark;padding:0 3vw 25px}
+header,nav,.bar,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{min-height:76px}strong{font-size:21px;letter-spacing:-.5px}em{color:#65eed6;font-style:normal}small,label{font-size:12px;color:#afc0d2}header small{margin-right:auto}
+button,input,select{background:#141f2d;color:inherit;border:1px solid #344253;border-radius:9px;padding:10px;font:inherit;font-size:14px}button,select{cursor:pointer}button:hover,select:hover{border-color:#65eed6}
+main{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}article,aside{border-radius:22px;border:1px solid #263849;overflow:hidden;background:linear-gradient(140deg,#152333,#0c131e 65%)}
+#view{height:clamp(365px,49vh,550px);perspective:620px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 51% 36%,#ffdda1 0%,#f48c75 10%,transparent 32%),linear-gradient(#101d42,#695584 23%,#ef9180 39%,#111629 40%)}
+#view:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(63deg,#05080f 16%,#364253 18%,transparent 18.6%),linear-gradient(-63deg,#05080f 16%,#364253 18%,transparent 18.6%);box-shadow:inset 0 24px 40px #020814aa}
+#sky{width:100%;height:100%;position:absolute;inset:0}
+#dash{position:absolute;inset:42% -6% -30%;border-radius:50% 50% 0 0/24% 24% 0 0;background:linear-gradient(#414453,#161d27 9%,#080c13 24%,#06090d 60%,#323d4b 61%,#66ffe2 61.4%,#11202c 62%,#050709);box-shadow:0 -6px 18px #090d16;z-index:1}
+#panel{position:absolute;top:47%;width:88%;left:6%;height:45%;display:flex;align-items:center;justify-content:space-evenly;z-index:2;transform:rotateX(-9deg)}
+.dial{width:31%;max-width:202px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#162833,#07131e 60%,transparent 61%),conic-gradient(from 225deg,#53dec9 var(--fill,0deg),#293947 0 270deg,transparent 0),#0a111a;box-shadow:0 0 0 5px #070b11,0 0 0 7px #485363,0 10px 20px #000;display:grid;place-content:center;text-align:center}
+.dial b{font-size:clamp(24px,3vw,52px);line-height:1.2;font-weight:500;font-variant-numeric:tabular-nums}
+#hub{text-align:center;width:30%}#hub b{display:block;font-size:clamp(15px,1.6vw,28px)}#wheel{position:absolute;width:66%;aspect-ratio:1;border-radius:100%;left:17%;top:88%;z-index:3;border:clamp(19px,3vw,50px) solid #11151c;box-shadow:0 -3px 0 #606475,0 -7px 16px #030408,inset 0 6px 5px black;transform:rotateX(-24deg)}
+.badge{position:absolute;top:15px;left:8%;font-size:11px;letter-spacing:2px;z-index:4}
+section,aside{padding:20px}.bar{justify-content:space-between}#fault{color:#ffbc86;overflow-wrap:anywhere}#plot{width:100%;height:86px;display:block;margin:10px 0}
+aside{display:flex;flex-direction:column;gap:15px}h2,p{margin:0}h2{font-weight:500}#chat{height:clamp(220px,38vh,600px);overflow:auto;flex:1 1 auto;scrollbar-width:thin}
+p{padding:12px 15px;background:#192737;border-radius:4px 15px 15px;margin:8px 0 16px;white-space:pre-line;overflow-wrap:anywhere}.me{background:#184543;margin-left:14%;border-radius:15px 4px 15px 15px}
+nav button{font-size:13px;border-radius:24px}input{flex:1;min-width:140px;padding:14px}form button{background:#63edd6;color:#051915;font-weight:bold;padding:14px 18px}button:disabled{opacity:.45}
+@media(max-width:950px){main{grid-template-columns:1fr}header{padding:12px 0}.dial b{font-size:26px}#chat{height:260px}}
+@media(max-width:520px){#view{height:310px}.dial b{font-size:20px}#hub small{font-size:10px}section,aside{padding:13px}#panel{width:94%;left:3%}}
+
+main{grid-template-columns:minmax(0,1.65fr) minmax(380px,1fr)}
+#plot{cursor:crosshair;touch-action:pan-y}
+#read{font-variant-numeric:tabular-nums;color:#66edd7;font-size:13px;min-height:20px}
+#stamp{background:#06102096;border-radius:6px;padding:4px 8px;letter-spacing:1.25px;font-variant-numeric:tabular-nums}
+#review{color:#ffc692;font-size:13px}
+#hub{overflow-wrap:anywhere}
+#dash:before{content:"";position:absolute;inset:2% 0 auto;height:40%;border-radius:50% 50% 0 0/55% 55% 0 0;border-top:2px dashed #58616d}
+#wheel:before{content:"";position:absolute;inset:-9px;border:2px dashed #4b545e;border-radius:50%}
+.dial b{font-size:clamp(20px,2.5vw,44px)}
+nav select{max-width:185px}
+#chat{min-height:210px}
+#fault{font-size:13px;letter-spacing:.5px}
+#chat small{color:#73e1cf}
+#chat p{font-size:15px;line-height:1.6}
+#view{background:#101b32}
+@media(max-width:950px){main{grid-template-columns:minmax(0,1fr)}.dial b{font-size:clamp(16px,4.2vw,36px)}}
+@media(max-width:520px){#stamp{font-size:10px}.dial small{font-size:10px}#view{height:280px}#hub b{font-size:13px}#panel{top:47%}#wheel{top:86%}#view:after{background:none}#topic{max-width:134px}#mode{max-width:108px}body{padding-bottom:30px}}
+</style>
+<header><strong>Vehicle<em>GPT</em></strong><small>RECORDED &nbsp; / &nbsp; READ ONLY</small><label>Vehicle <select id="vehicle"></select></label><label>Date <select id="day"><option value="">All dates</option></select></label></header>
+<main><article><div id="view"><div class="badge" id="stamp"></div>
+<canvas id="sky" aria-hidden="true"></canvas><div id="dash"></div><div id="panel"><div class="dial"><b id="speed"></b><small>km/h</small></div><div id="hub"><small>ADAS</small><b><em id="adas"></em></b><small id="range"></small></div><div class="dial"><b id="soc"></b><small>charge %</small></div></div><div id="wheel"></div></div>
+<section><div class="bar"><b id="temp"></b><span id="fault"></span></div><div id="review"></div><hr style="border:0;border-top:1px solid #344253;margin:16px 0">
+<div class="bar"><strong>Drive history</strong><select id="metric" aria-label="Chart metric"></select></div>
+<svg id="plot" viewBox="0 0 600 90" preserveAspectRatio="none"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#48dbc2" stop-opacity=".4"/><stop offset="1" stop-color="#48dbc2" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#fade)"/><path id="line" fill="none" stroke="#6cf1d6" stroke-width="2"/><line id="cursor" stroke="#dbeafd" y1="0" y2="90" opacity="0"/></svg><div id="read">Move along the chart to inspect a sample.</div>
+<div class="bar"><small id="start"></small><small id="bounds"></small><small id="end"></small></div></section></article>
+<aside><div class="bar"><h2>Drive assistant</h2><em>● Local AI</em></div>
+<small id="count"></small><div id="chat" aria-live="polite"><p>Ask about the selected recording. For a specific analysis, choose a topic and a view below.</p></div>
+<nav id="chips"></nav><nav><label>Topic <select id="topic"></select></label><label>View <select id="mode"></select></label></nav>
+<form><input id="q" maxlength="300" placeholder="Ask about this drive…" aria-label="Question"><button id="send" disabled>Ask ↑</button></form></aside></main><script src="/windshield.js"></script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const params = new URLSearchParams(location.search)
+function options(id, list) {
+  for (const s of list) $(id).add(new Option(s,s))
+}
+function say(value, css='', tag='p') {
+  const el = document.createElement(tag)
+  el.textContent = value
+  el.className = css
+  $('chat').append(el)
+  $('chat').scrollTop = $('chat').scrollHeight
+  return el
+}
+function disable(on) {
+  for (const el of document.querySelectorAll('button')) el.disabled = on
+}
+async function ask(query, topic=$('topic').value, mode=$('mode').value) {
+  if ($('send').disabled || !query) return
+  disable(true)
+  say(query,'me')
+  const wait = say('Reading the recording…','', 'small')
+  const start = performance.now()
+  try {
+    const r = await fetch('/api/query',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({query, topic, mode, vehicle_id:$('vehicle').value, date:$('day').value||undefined})
+    })
+    const d = await r.json()
+    const elapsed = ((performance.now()-start)/1000).toFixed(2)
+    wait.textContent = d.route ? d.via+' • '+d.route.replace('/',' / ')+' • '+elapsed+' s' : 'Request failed'
+    say(d.response || d.error)
+  } catch {
+    wait.textContent = 'Local server unavailable'
+  } finally {
+    disable(false)
+  }
+}
+document.querySelector('form').onsubmit = e => {
+  e.preventDefault()
+  const text = $('q').value.trim()
+  if (!text && ($('topic').value==='Auto' || $('mode').value==='Auto')) {
+    $('q').focus()
+    $('q').setCustomValidity('Enter a question or choose both a topic and a view.')
+    $('q').reportValidity()
+    return
+  }
+  ask(text || [$('topic').value,$('mode').value].join(' • '))
+  $('q').value=''
+}
+document.querySelector('form').noValidate=true
+$('q').oninput=()=> $('q').setCustomValidity('')
+function draw(d) {
+  const k = $('metric').value
+  const rows = d.series[k]
+  const a = rows.map(r=>r[1]), lo=Math.min(...a), hi=Math.max(...a)
+  const unit = {'Speed':'km/h','Range':'km','Charge':'%','Battery temperature':'°C'}[k]
+  const x = i => 600*i/Math.max(1,d.samples-1)
+  const path = 'M'+rows.map(([i,v])=>[x(i),hi===lo?45:84-78*(v-lo)/(hi-lo)].join(',')).join(' L')
+  $('line').setAttribute('d',path+(d.samples===1?' h3':''))
+  $('area').setAttribute('d',path+' L'+x(d.samples-1)+' 90 H0 Z')
+  $('bounds').textContent = 'By sample • '+lo+' – '+hi+' '+unit
+  $('cursor').setAttribute('opacity',0)
+  $('read').textContent = 'Move along the chart to inspect a sample.'
+  $('plot').onpointermove = e=>{
+    const b=$('plot').getBoundingClientRect()
+    const target=(e.clientX-b.left)/b.width*(d.samples-1)
+    const [i,v,t]=rows.reduce((p,r)=>Math.abs(p[0]-target)<Math.abs(r[0]-target)?p:r)
+    $('read').textContent = t+'   •   '+v+' '+unit+'   •   Sample '+(i+1)
+    for(const attr of ['x1','x2']) $('cursor').setAttribute(attr,x(i))
+    $('cursor').setAttribute('opacity','.65')
+  }
+}
+async function init() {
+  const r=await fetch('/api/telemetry'+location.search)
+  const d=await r.json()
+  if(!r.ok) throw Error(d.error)
+  options('vehicle',d.vehicles)
+  $('vehicle').value=d.vehicle_id
+  options('day',d.dates)
+  $('day').value=params.get('date')||''
+  $('vehicle').onchange=()=>location.search=new URLSearchParams({vehicle_id:$('vehicle').value})
+  $('day').onchange=()=>{
+    const p=new URLSearchParams({vehicle_id:d.vehicle_id})
+    if($('day').value) p.set('date',$('day').value)
+    location.search=p
+  }
+  $('stamp').textContent=d.source+'  /  '+d.timestamp
+  for (const k of ['speed','soc','adas']) $(k).textContent=d[k]??'—'
+  for (const k of ['speed','soc']) $(k).parentNode.style.setProperty('--fill',Math.max(0,Math.min(270,270*d[k]/(k==='speed'?220:100)))+'deg')
+  $('range').textContent=d.range==null?'':d.range+' km range'
+  $('temp').textContent=d.temp==null?'Speed recording':'Battery  '+d.temp+' °C'
+  $('fault').textContent=d.active_dtc==='NONE'?'No active DTC':d.active_dtc?.replaceAll('_',' ')||''
+  if(d.review_speed) $('review').textContent='Check this recorded speed. It exceeds the 350 km/h review threshold.'
+  $('count').textContent='Vehicle '+d.vehicle_id+'   •   '+d.samples.toLocaleString()+' samples   •   Read only'
+  $('start').textContent=d.start
+  $('end').textContent=d.timestamp
+  options('metric',Object.keys(d.series).filter(k=>d.series[k].length))
+  $('metric').value='Speed'
+  $('metric').onchange=()=>draw(d)
+  draw(d)
+  options('topic',d.adas==null?['Auto','Speed']:['Auto','ADAS','Battery temperature','Charge','Range','Speed','Fault codes','Controls','Location','All'])
+  options('mode',['Auto','Latest','Trend','Events','Anomalies','Explain','Summary'])
+  const actions=d.adas==null ? [['Speed trend','Speed','Trend'],['Speed outliers','Speed','Anomalies']] :
+    [['Trip summary','All','Summary'],['ADAS history','ADAS','Events'],['Battery trend','Battery temperature','Trend'],
+     ['Speed outliers','Speed','Anomalies'],['Why did ADAS disengage?','ADAS','Explain']]
+  for (const [name,t,m] of actions) {
+    const b=document.createElement('button')
+    b.textContent=name
+    b.onclick=()=>ask(name,t,m)
+    $('chips').append(b)
+  }
+  disable(false)
+}
+init().catch(e=>say(e.message+' • Open the dashboard root to retry.'))
+</script></html>

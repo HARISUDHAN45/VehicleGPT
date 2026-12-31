@@ -1,0 +1,12 @@
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.gguf
+pi_backend/models/
+*.log
+*.csv
+gpu_engine/PythonAPI/
